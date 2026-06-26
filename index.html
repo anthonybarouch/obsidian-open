@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Ouverture dans Obsidian…</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 100vh; margin: 0; padding: 1.5rem; text-align: center; gap: 1.25rem;
+    }
+    h1 { font-size: 1.25rem; font-weight: 600; margin: 0; }
+    p  { margin: 0; opacity: 0.7; max-width: 28rem; }
+    a.btn {
+      display: inline-block; padding: 0.85rem 1.5rem; border-radius: 0.75rem;
+      background: #7c3aed; color: #fff; text-decoration: none; font-weight: 600;
+    }
+    code { word-break: break-all; opacity: 0.6; font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <h1>📓 Ouverture dans Obsidian…</h1>
+  <p>Si rien ne se passe, touche le bouton ci-dessous.</p>
+  <a id="open" class="btn" href="#">Ouvrir dans Obsidian</a>
+  <p><code id="raw"></code></p>
+  <script>
+    // Read the obsidian:// deep link from ?u=… and bounce to it.
+    // Only obsidian:// targets are allowed (no open-redirect).
+    var u = new URLSearchParams(location.search).get("u") || "";
+    if (u.indexOf("obsidian://") === 0) {
+      document.getElementById("open").setAttribute("href", u);
+      document.getElementById("raw").textContent = u;
+      // Auto-launch. A visible button remains as a user-gesture fallback
+      // (more reliable for custom-scheme launches inside in-app browsers).
+      location.replace(u);
+    } else {
+      document.getElementById("open").textContent = "Lien invalide";
+      document.getElementById("open").removeAttribute("href");
+    }
+  </script>
+</body>
+</html>
